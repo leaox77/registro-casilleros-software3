@@ -1,0 +1,22 @@
+﻿ID,Description,tipo,funcionalidad/enfasis
+REQ-F01,"Registrar estudiantes con RU, CI, nombres, apellidos y correo.",Funcional,Gestión de estudiantes
+REQ-F02,"Registrar pagos con monto, método, fecha y referencia opcional, asignando comprobante.",Funcional,Control de pagos
+REQ-F03,Consultar la deuda pendiente de cada alquiler y el total.,Funcional,Control de deudas
+REQ-F04,"Registrar casilleros con número, ubicación y cuota mensual.",Funcional,Gestión de casilleros
+REQ-F05,Asignar un casillero libre a un estudiante y finalizar el alquiler.,Funcional,Gestión de alquileres
+REQ-D01,Montos en bolivianos con máximo dos decimales y cálculo exacto.,De dominio,Precisión
+REQ-D02,Cada mes iniciado se cobra completo.,De dominio,Cálculo de deuda
+REQ-D03,Un pago es mayor a cero y no supera la deuda.,De dominio,Pagos
+REQ-D04,Un pago registrado no se modifica ni elimina.,De dominio,Integridad
+REQ-D05,Un solo alquiler activo por casillero y por estudiante.,De dominio,Alquileres
+REQ-D06,La cuota se fija al asignar.,De dominio,Alquileres
+REQ-S01,Solo encargados autenticados y habilitados acceden.,Seguridad,Control de acceso
+REQ-S02,Contraseñas almacenadas con hash.,Seguridad,Autenticación
+REQ-S03,Cierre de sesión tras 15 minutos de inactividad.,Seguridad,Autenticación
+REQ-S04,Validación de entradas en la aplicación y la base de datos.,Seguridad,Protección de datos
+REQ-S05,Comunicación por HTTPS.,Seguridad,Protección de datos
+REQ-S06,Cada pago guarda quién y cuándo lo registró.,Seguridad,Auditoría
+REQ-U01,Mensajes de error claros.,Usabilidad,Manejo de errores
+REQ-U02,Confirmación antes de finalizar un alquiler.,Usabilidad,Prevención de errores
+REQ-U03,Indicador de carga.,Usabilidad,Retroalimentación
+REQ-U04,Interfaz adaptable a computadora y celular.,Usabilidad,Diseño adaptable
