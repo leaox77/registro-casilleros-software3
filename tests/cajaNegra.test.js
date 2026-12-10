@@ -36,7 +36,7 @@ describe('RF2 Registrar pago (deuda Bs 60)', () => {
     ['CN-13 monto 60.01', { monto: '60.01' }, 'El monto supera la deuda pendiente.'],
     ['CN-14 monto 0', { monto: '0' }, 'El monto debe ser mayor a cero.'],
     ['CN-15 monto 10.005', { monto: '10.005' }, 'El monto debe ser un número con máximo 2 decimales.'],
-    ['CN-16 fecha futura', { fechaPago: '2026-12-09' }, 'La fecha de pago es obligatoria y no puede ser futura.'],
+    ['CN-16 fecha futura', { fechaPago: '2026-12-09' }, 'La fecha de pago debe ser la de hoy.'],
   ])('%s', (_n, cambio, error) => expect(validarPago({ ...pago, ...cambio })).toEqual({ ok: false, error }))
 })
 

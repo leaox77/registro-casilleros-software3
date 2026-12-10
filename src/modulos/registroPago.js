@@ -3,7 +3,8 @@ import { FORMATO_MONTO, aCentavos, aBolivianos } from './dinero.js'
 
 export const METODOS = ['EFECTIVO', 'QR', 'TRANSFERENCIA']
 
-const fechaValida = (fecha, hoy) => Boolean(fecha) && fecha <= hoy
+// REQ-D03: el pago solo se puede registrar con la fecha de hoy (ni anterior ni futura).
+const fechaValida = (fecha, hoy) => Boolean(fecha) && fecha === hoy
 
 export function validarPago({ alquiler, monto, metodo, fechaPago, hoy, deuda }) {
   if (!alquiler) {                                                          // 1
@@ -20,7 +21,7 @@ export function validarPago({ alquiler, monto, metodo, fechaPago, hoy, deuda }) 
     return { ok: false, error: 'Método de pago no válido.' }                // 8
   }
   if (!fechaValida(fechaPago, hoy)) {                                       // 9
-    return { ok: false, error: 'La fecha de pago es obligatoria y no puede ser futura.' } // 10
+    return { ok: false, error: 'La fecha de pago debe ser la de hoy.' } // 10
   }
   const pendiente = aCentavos(deuda)                                        // 11
   if (pendiente <= 0) {                                                     // 11

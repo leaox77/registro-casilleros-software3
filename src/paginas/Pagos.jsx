@@ -33,7 +33,7 @@ export default function Pagos() {
   async function guardar(ev) {
     ev.preventDefault()
     const monto = form.monto.trim()
-    const revision = validarPago({ ...form, monto, alquiler: cuenta, hoy: hoyISO(), deuda: cuenta?.deuda ?? 0 })
+    const revision = validarPago({ ...form, fechaPago: form.fechaPago, monto, alquiler: cuenta, hoy: hoyISO(), deuda: cuenta?.deuda ?? 0 })
     if (!revision.ok) {
       setAviso({ tipo: 'error', texto: revision.error })
       return
@@ -75,7 +75,7 @@ export default function Pagos() {
           </select>
         </Campo>
         <Campo etiqueta="Fecha de pago">
-          <input type="date" max={hoyISO()} value={form.fechaPago} onChange={(e) => setForm({ ...form, fechaPago: e.target.value })} />
+          <input type="date" min={hoyISO()} max={hoyISO()} value={form.fechaPago} onChange={(e) => setForm({ ...form, fechaPago: e.target.value })} />
         </Campo>
         <Campo etiqueta="Referencia (opcional)">
           <input value={form.referencia} onChange={(e) => setForm({ ...form, referencia: e.target.value })} />

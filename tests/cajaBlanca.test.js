@@ -14,7 +14,7 @@ describe('Registro de pago · V(G) = 8', () => {
     ['CB-RP-02  1-3-4-16', { monto: 'abc' }, 'decimales'],
     ['CB-RP-03  1-3-5-6-16', { monto: '0' }, 'mayor a cero'],
     ['CB-RP-04  1-3-5-7-8-16', { metodo: 'CHEQUE' }, 'Método'],
-    ['CB-RP-05  1-3-5-7-9-10-16', { fechaPago: '2026-12-09' }, 'futura'],
+    ['CB-RP-05  1-3-5-7-9-10-16', { fechaPago: '2026-12-09' }, 'de hoy'],
     ['CB-RP-06  1-3-5-7-9-11-12-16', { deuda: 0 }, 'no tiene deuda'],
     ['CB-RP-07  1-3-5-7-9-11-13-14-16', { monto: '25' }, 'supera'],
   ])('%s', (_n, cambio, texto) => {
