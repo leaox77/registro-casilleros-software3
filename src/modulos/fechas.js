@@ -20,3 +20,20 @@ export function mesesCobrables(inicio, corte) {
   const diaCobro = Math.min(d1, ultimoDia)
   return d2 >= diaCobro ? diferencia + 1 : diferencia
 }
+
+// REQ-D02: la fecha de inicio del alquiler va desde hoy hasta 7 días adelante.
+export const DIAS_MAX_ADELANTE = 7
+
+export function sumarDias(fechaISO, dias) {
+  const [a, m, d] = fechaISO.split('-').map(Number)
+  return hoyISO(new Date(a, m - 1, d + dias))
+}
+
+export function validarFechaInicio(fecha, hoy = hoyISO()) {
+  if (!fecha) return 'La fecha de inicio es obligatoria.'
+  if (fecha < hoy) return 'La fecha de inicio no puede ser anterior a hoy.'
+  if (fecha > sumarDias(hoy, DIAS_MAX_ADELANTE)) {
+    return `La fecha de inicio no puede pasar de ${DIAS_MAX_ADELANTE} días desde hoy.`
+  }
+  return null
+}

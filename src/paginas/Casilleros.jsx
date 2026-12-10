@@ -4,7 +4,7 @@ import {
 } from '../servicios/datos.js'
 import { validarCasillero } from '../modulos/validaciones.js'
 import { formatoBs } from '../modulos/dinero.js'
-import { hoyISO } from '../modulos/fechas.js'
+import { hoyISO, sumarDias, validarFechaInicio, DIAS_MAX_ADELANTE } from '../modulos/fechas.js'
 import { useCarga } from '../componentes/useCarga.js'
 import Campo from '../componentes/Campo.jsx'
 import Aviso from '../componentes/Aviso.jsx'
@@ -47,8 +47,9 @@ export default function Casilleros() {
   async function asignar(ev) {
     ev.preventDefault()
     const casillero = libres.find((c) => String(c.id) === alquiler.casilleroId)
-    if (!casillero || !alquiler.estudianteId || !alquiler.fechaInicio) {
-      setAviso({ tipo: 'error', texto: 'Seleccione estudiante, casillero y fecha de inicio.' })
+    const errorFecha = validarFechaInicio(alquiler.fechaInicio)
+    if (!casillero || !alquiler.estudianteId || errorFecha) {
+      setAviso({ tipo: 'error', texto: errorFecha || 'Seleccione estudiante, casillero y fecha de inicio.' })
       return
     }
     const hecho = await ejecutar(
@@ -96,7 +97,7 @@ export default function Casilleros() {
           </select>
         </Campo>
         <Campo etiqueta="Fecha de inicio">
-          <input type="date" max={hoyISO()} value={alquiler.fechaInicio} onChange={(e) => setAlquiler({ ...alquiler, fechaInicio: e.target.value })} />
+          <input type="date" min={hoyISO()} max={sumarDias(hoyISO(), DIAS_MAX_ADELANTE)} value={alquiler.fechaInicio} onChange={(e) => setAlquiler({ ...alquiler, fechaInicio: e.target.value })} />
         </Campo>
         <button>Asignar</button>
       </form>
